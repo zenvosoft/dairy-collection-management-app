@@ -1,0 +1,5 @@
+{{define "content"}}{{$d := .D}}
+<section class="card"><h1>Correct {{$d.Number}}</h1><p>{{$d.Farmer.Label}}, {{$d.Shift.Title}}. For another farmer, make this entry void and enter the milk again.</p>
+<form method="post" action="/deliveries/{{$d.ID}}/edit">{{csrf $}}{{formerror $d.F}}<div class="form-grid">
+{{input $d.F "litres" "Litres" "number" "required" "min=0.01" "step=any"}}{{input $d.F "fat" "Fat, %" "number" "min=0" "max=15" "step=any"}}{{input $d.F "clr" "Lactometer (CLR)" "number" "min=0" "max=45" "step=any"}}{{input $d.F "snf" "SNF, % (empty = from CLR)" "number" "min=0" "max=14" "step=any"}}{{input $d.F "temp" "Temperature, °C" "number" "min=0" "max=60" "step=any"}}{{choose $d.F "milk" "Milk" $d.Milks "required"}}{{input $d.F "reject" "Rejected because (empty = accepted)" "text" "maxlength=120"}}{{input $d.F "why" "Reason for the correction" "text" "required" "maxlength=200"}}</div>
+<div class="actions"><button type="submit">Save correction</button><a class="button ghost" href="/deliveries/{{$d.ID}}">Cancel</a></div></form></section>{{end}}

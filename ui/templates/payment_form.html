@@ -1,0 +1,3 @@
+{{define "content"}}
+<section class="card narrow left"><h1>New payment</h1><form method="post" action="/payments/new">{{csrf $}}{{formerror .D}}{{input .D "from" "First day" "date" "required"}}{{input .D "to" "Last day" "date" "required"}}{{input .D "note" "Note" "text" "maxlength=200"}}
+<p class="hint">All milk of these days that no payment has settled yet, both sessions. The proposal starts after the last payment.</p><div class="actions"><button type="submit">Create draft</button><a class="button ghost" href="/payments">Cancel</a></div></form></section>{{end}}

@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Price charts</h1>{{if can $ "supervisor"}}<a class="button" href="/charts/new">New price chart</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Milk</th><th>Chart</th><th>Valid from</th><th>Kind</th><th>Price for</th><th class="num">Deliveries</th><th>Status</th></tr></thead><tbody>{{range .D}}<tr><td>{{.MilkText}}</td><td><a href="/charts/{{.ID}}">{{.Name}}</a></td><td>{{date .From}}</td><td>{{.KindText}}</td><td>one {{if eq .Unit "kg"}}kilogram{{else}}litre{{end}}</td><td class="num">{{.Used}}</td><td>{{badge .StatusKind .StatusText}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No price charts yet. Milk can only be taken in with an approved chart.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Milk is priced with the approved chart of its kind that started last on the day of the shift. A new chart replaces the old one from its first day. Milk already entered keeps its price.</p>{{end}}

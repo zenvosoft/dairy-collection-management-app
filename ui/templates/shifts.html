@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Shifts</h1>{{if can $ "operator"}}<a class="button" href="/shifts/new">Open a shift</a>{{end}}</div>
+<form class="filters" method="get" action="/shifts">{{choose .D.F "centre" "Centre" .D.Centres}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+{{template "shifttable" .D.Rows}}{{pager .D.Pager}}{{end}}

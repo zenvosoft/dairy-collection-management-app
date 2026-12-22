@@ -1,0 +1,3 @@
+{{define "content"}}
+<div class="page-head"><h1>Centres</h1>{{if can $ "supervisor"}}<a class="button" href="/centres/new">Add centre</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th class="num">Tank, litres</th><th>Status</th><th></th></tr></thead><tbody>{{range .D}}<tr><td>{{.Code}}</td><td>{{.Name}}</td><td class="num">{{num .Capacity}}</td><td>{{if .Active}}{{badge "good" "In use"}}{{else}}{{badge "muted" "Not in use"}}{{end}}</td><td><a href="/shifts?centre={{.ID}}">Shifts</a>{{if can $ "supervisor"}} <a href="/centres/{{.ID}}/edit">Edit</a>{{end}}</td></tr>{{else}}<tr><td colspan="5" class="empty">No centres yet.</td></tr>{{end}}</tbody></table></div>{{end}}

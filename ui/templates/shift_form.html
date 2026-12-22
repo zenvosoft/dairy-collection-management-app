@@ -1,0 +1,5 @@
+{{define "content"}}
+<section class="card narrow left"><h1>{{.D.Title}}</h1>{{if not .D.Choices.centre}}<p>Add a <a href="/centres/new">centre</a> first.</p>{{else}}
+<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}{{choose .D.F "centre_id" "Centre" .D.Choices.centre "required"}}{{input .D.F "date" "Day" "date" "required"}}{{choose .D.F "session" "Session" .D.Choices.session "required"}}
+<p class="hint">One shift is open at a centre at a time. Milk is priced with the chart that is valid on this day.</p>
+<div class="actions"><button type="submit">Open</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>{{end}}</section>{{end}}

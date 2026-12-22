@@ -1,0 +1,4 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1>{{if not .D.Choices.centre}}<p>Add a <a href="/centres/new">centre</a> first.</p>{{else}}
+<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{choose .D.F "centre_id" "Centre" .D.Choices.centre "required"}}{{choose .D.F "milk" "Usually brings" .D.Choices.milk "required"}}{{input .D.F "phone" "Phone" "text" "maxlength=40"}}{{choose .D.F "method" "Paid by" .D.Choices.method "required"}}{{input .D.F "account" "Account or mobile number" "text" "maxlength=60"}}</div>{{checkbox .D.F "active" "In use"}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>{{end}}</section>{{end}}

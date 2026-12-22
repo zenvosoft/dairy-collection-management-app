@@ -1,0 +1,7 @@
+{{define "content"}}
+<section class="card"><h1>Send a tanker</h1>{{if not .D.Shifts}}<p>There is no milk of a closed shift waiting. Close a <a href="/shifts">shift</a> first.</p>{{else}}
+<form method="post" action="/loads/new">{{csrf $}}{{formerror .D.F}}
+<div class="table-wrap"><table><thead><tr><th>Take</th><th>Centre</th><th>Shift</th><th class="num">Receipts, l</th><th class="num">Measured, l</th></tr></thead><tbody>{{range .D.Shifts}}<tr><td><input type="checkbox" name="{{.Field}}" value="on" aria-label="Take {{.Title}}"{{if .Checked}} checked{{end}}></td><td>{{.Centre.Name}}</td><td>{{.Title}}</td><td class="num">{{num .Litres}}</td><td class="num">{{num .Dip}}</td></tr>{{end}}</tbody></table></div>
+<div class="form-grid">{{input .D.F "tanker" "Tanker" "text" "required" "maxlength=40"}}{{input .D.F "driver" "Driver" "text" "maxlength=60"}}{{input .D.F "seal" "Seal number" "text" "maxlength=40"}}{{input .D.F "left_at" "Departure" "datetime-local" "required"}}{{input .D.F "dip" "Litres loaded, measured" "number" "required" "min=0.01" "step=any"}}{{input .D.F "temp" "Temperature, °C" "number" "min=0" "max=60" "step=any"}}</div>
+<p class="hint">A shift goes as a whole, so that the dairy's figures can be compared with the farmers' receipts. Make one load for each centre.</p>
+<div class="actions"><button type="submit">Send</button><a class="button ghost" href="/loads">Cancel</a></div></form>{{end}}</section>{{end}}

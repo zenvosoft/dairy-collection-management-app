@@ -1,0 +1,10 @@
+{{define "content"}}
+<section class="card"><h1>Import milk</h1><p>{{.D.Centre.Name}}, {{.D.Title}}</p>
+<form method="post" action="/shifts/{{.D.ID}}/import" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+{{input .D.F "file" "CSV file" "file" "accept=.csv,text/csv"}}{{textarea .D.F "text" "Or paste the lines"}}
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/shifts/{{.D.ID}}">Cancel</a></div></form></section>
+<section class="card"><h2>Format</h2><p>The first line names the columns. Separate them with commas or semicolons, and write decimals with a point.</p>
+<pre>farmer,litres,fat,snf,clr,temp,milk,reference
+F001,12.4,4.1,,28.5,31,cow,U3-88121
+F002,7.9,6.8,9.1,,30,buffalo,U3-88122</pre>
+<p class="hint">farmer, litres, fat and one of snf or clr are needed. A reference that is already known is skipped, so the same file can be sent twice. One wrong line stops the whole file.</p></section>{{end}}

@@ -1,0 +1,3 @@
+{{define "content"}}
+<section class="card narrow left"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{input .D.F "capacity" "Tank or cans, litres" "number" "required" "min=1" "step=any"}}{{checkbox .D.F "active" "In use"}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>{{end}}

@@ -1,0 +1,9 @@
+{{define "content"}}{{$x := .D}}
+<div class="page-head no-print"><h1>Payment slip {{badge $x.StatusKind $x.StatusText}}</h1><div class="actions"><button class="ghost" type="button" data-print>Print</button><a class="button ghost" href="/payments/{{$x.RunID}}">Back to {{$x.Run.Number}}</a></div></div>
+{{if $x.HoldReason}}<p class="flash warn">On hold: {{$x.HoldReason}}</p>{{end}}
+<section class="card">{{if $x.Top}}<p><strong>{{$x.Top}}</strong></p>{{end}}<h2>{{$x.Farmer.Label}}</h2><p>{{$x.Run.Number}}, {{date $x.Run.From}} to {{date $x.Run.To}}</p>
+<div class="table-wrap"><table><tbody><tr><td>{{$x.Deliveries}} deliveries, {{num $x.Litres}} litres, average fat {{num $x.AvgFat}} %, SNF {{num $x.AvgSNF}} %</td><td class="num">{{printf "%.2f" $x.Milk}}</td></tr>{{range $x.Items}}<tr><td>{{.KindText}}: {{.Note}}{{if .Left}} <span class="hint">still owed {{printf "%.2f" .Left}}</span>{{end}}</td><td class="num">{{printf "%.2f" .Amount}}</td></tr>{{end}}</tbody><tfoot><tr><th>Net</th><th class="num net">{{printf "%.2f" $x.Net}}</th></tr></tfoot></table></div>
+{{if eq $x.Status "paid"}}<p>Paid by {{$x.Method}} on {{date $x.PaidAt}}{{if $x.PaidRef}}, {{$x.PaidRef}}{{end}}</p>{{else}}<p class="sign">Received, signature</p>{{end}}</section>
+<h2>Milk in this payment</h2>{{template "farmertable" $x.Lines}}
+{{if can $ "supervisor"}}{{if eq $x.Status "due"}}<section class="card no-print"><h2>Put on hold</h2><form class="inline" method="post" action="/slips/{{$x.ID}}/hold">{{csrf $}}<div class="field grow"><label for="reason">Reason</label><input id="reason" name="reason" maxlength="200" required></div><button class="ghost" type="submit">Hold this payment</button></form></section>{{else if eq $x.Status "held"}}<form class="no-print" method="post" action="/slips/{{$x.ID}}/release">{{csrf $}}<button type="submit">Release for payment</button></form>{{end}}{{end}}
+{{template "history" $x.History}}{{end}}

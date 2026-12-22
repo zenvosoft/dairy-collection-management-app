@@ -1,0 +1,14 @@
+{{define "content"}}
+<div class="page-head"><h1>Dashboard</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/shifts/new">Open a shift</a><a class="button ghost" href="/loads/new">Send a tanker</a></div>{{end}}</div>
+{{if .D.Empty}}<section class="card"><h2>Set up the collection</h2><ol class="steps"><li>Check the formula for solids-not-fat and the limits under Settings.</li><li>Add your <a href="/centres">centres</a> with the capacity of their tanks.</li><li>Enter and approve a <a href="/charts">price chart</a> for each kind of milk.</li><li>Add the <a href="/farmers">farmers</a>.</li><li>Open the first shift.</li></ol></section>{{end}}
+{{if .D.NoChart}}<div class="flash stop">There is no approved price chart for today for this milk: {{join .D.NoChart ", "}}. It cannot be taken in. <a href="/charts">Price charts</a></div>{{end}}
+<div id="live" data-refresh="60"><div class="grid">
+{{range .D.Centres}}<section class="card"><h2>{{.Name}}</h2>{{template "tank" .Fill}}<p><strong>{{num .Tank}}</strong> of {{num .Capacity}} litres in the tank{{if .TooLong}} {{badge "bad" "Waiting too long"}}{{end}}</p>
+{{if not .Oldest.IsZero}}<p class="hint">Oldest milk since {{datetime .Oldest}}</p>{{end}}
+{{with .Open}}<p>{{badge "info" "Open"}} <a href="/shifts/{{.ID}}">{{.Title}}</a>: {{.Count}} deliveries, {{num .Litres}} litres{{if .Missing}}. Farmers of the day before still missing: {{len .Missing}}{{end}}</p>{{else}}<p class="hint">No shift is open.{{if can $ "operator"}} <a href="/shifts/new?centre={{.ID}}">Open one</a>{{end}}</p>{{end}}</section>{{end}}</div>
+<div class="stats"><div class="stat"><span>Milk not settled yet</span><strong>{{printf "%.2f" .D.Unpaid}}</strong></div><div class="stat{{if .D.DueN}} warn{{end}}"><span>Approved, still to pay</span><strong>{{printf "%.2f" .D.Due}}</strong></div><div class="stat"><span>Farmers owe, less bonuses</span><strong>{{printf "%.2f" .D.Owed}}</strong></div><div class="stat"><span>Tankers on the road</span><strong>{{len .D.OnRoad}}</strong></div></div>
+{{if .D.OnRoad}}<h2>On the road</h2><div class="table-wrap"><table><thead><tr><th>Load</th><th>Centre</th><th>Tanker</th><th>Left</th><th class="num">Litres loaded</th></tr></thead><tbody>{{range .D.OnRoad}}<tr><td><a href="/loads/{{.ID}}">{{.Number}}</a></td><td>{{.Centre.Name}}</td><td>{{.Tanker}}</td><td>{{datetime .LeftAt}}</td><td class="num">{{num .Dip}}</td></tr>{{end}}</tbody></table></div>{{end}}
+</div>
+{{if .D.Flagged}}<h2>Unusual milk of the last three days</h2><div class="table-wrap"><table><thead><tr><th>Receipt</th><th>Farmer</th><th>Shift</th><th>What to look at</th></tr></thead><tbody>{{range .D.Flagged}}<tr><td><a href="/deliveries/{{.ID}}">{{.Number}}</a></td><td><a href="/farmers/{{.FarmerID}}">{{.Farmer.Label}}</a></td><td>{{.Shift.Title}}</td><td>{{.Flag}}</td></tr>{{end}}</tbody></table></div>{{end}}
+<section class="card"><h2>Litres in the last 14 days</h2>{{bars .D.Chart}}</section>
+{{end}}

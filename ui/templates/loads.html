@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Tanker loads</h1>{{if can $ "operator"}}<a class="button" href="/loads/new">Send a tanker</a>{{end}}</div>
+<form class="filters" method="get" action="/loads">{{choose .D.F "centre" "Centre" .D.Centres}}{{input .D.F "from" "Left from" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Load</th><th>Centre</th><th>Left</th><th>Tanker</th><th class="num">Receipts, l</th><th class="num">Loaded, l</th><th class="num">Dairy, l</th><th class="num">Lost</th><th>Status</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/loads/{{.ID}}">{{.Number}}</a></td><td>{{.Centre.Name}}</td><td>{{datetime .LeftAt}}</td><td>{{.Tanker}}</td><td class="num">{{num .Sent.Litres}}</td><td class="num">{{num .Dip}}</td><td class="num">{{if eq .Status "received"}}{{num .Load.Litres}}{{end}}</td><td class="num">{{if ne .Status "road"}}{{pct .LostPct}}{{end}}</td><td>{{badge .StatusKind .StatusText}}</td></tr>{{else}}<tr><td colspan="9" class="empty">No loads in this period.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}{{end}}

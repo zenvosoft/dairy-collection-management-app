@@ -1,0 +1,15 @@
+{{define "history"}}<section class="card no-print"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>
+{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>{{end}}
+
+{{define "tank"}}<div class="tank{{if gt . 90.0}} full{{end}}" role="img" aria-label="Tank {{pct .}} full"><svg viewBox="0 0 100 1" preserveAspectRatio="none"><rect width="{{printf "%.1f" .}}" height="1"/></svg></div>{{end}}
+
+{{define "farmertable"}}<div class="table-wrap"><table>
+<thead><tr><th>Receipt</th><th>Shift</th><th>Milk</th><th class="num">Litres</th><th class="num">Fat</th><th class="num">SNF</th><th class="num">Rate</th><th class="num">Amount</th><th>Status</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/deliveries/{{.ID}}">{{.Number}}</a></td><td><a href="/shifts/{{.ShiftID}}">{{.Shift.Title}}</a></td><td>{{.MilkText}}</td><td class="num">{{num .Litres}}</td><td class="num">{{num .Fat}}</td><td class="num">{{num .SNF}}</td><td class="num">{{if eq .Status "accepted"}}{{printf "%.2f" .Rate}}{{end}}</td><td class="num">{{if eq .Status "accepted"}}{{printf "%.2f" .Amount}}{{end}}</td><td>{{badge .StatusKind .StatusText}}{{if .Flag}} {{badge "warn" "Unusual"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="9" class="empty">No milk in this period.</td></tr>{{end}}</tbody></table></div>{{end}}
+
+{{define "shifttable"}}<div class="table-wrap"><table>
+<thead><tr><th>Shift</th><th>Centre</th><th class="num">Farmers' receipts</th><th class="num">Litres</th><th class="num">Measured</th><th class="num">Fat</th><th class="num">SNF</th><th class="num">Milk money</th><th>Status</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/shifts/{{.ID}}">{{.Title}}</a></td><td>{{.Centre.Name}}</td><td class="num">{{.Count}}{{if .Rejected}}<br><span class="hint">{{.Rejected}} rejected</span>{{end}}</td><td class="num">{{num .Litres}}</td><td class="num">{{if eq .Status "closed"}}{{num .Dip}}{{end}}</td><td class="num">{{if .Kg}}{{num .AvgFat}}{{end}}</td><td class="num">{{if .Kg}}{{num .AvgSNF}}{{end}}</td><td class="num">{{printf "%.2f" .Amount}}</td><td>{{badge .StatusKind .StatusText}}</td></tr>
+{{else}}<tr><td colspan="9" class="empty">No shifts found.</td></tr>{{end}}</tbody></table></div>{{end}}
